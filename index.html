@@ -267,11 +267,11 @@ body.cursor-on,body.cursor-on a,body.cursor-on button,body.cursor-on [data-scrol
 /* ---------- 3D hero ---------- */
 .hero3d{
   position:relative;height:100vh;width:100vw;overflow:hidden;
-  background:radial-gradient(ellipse at 50% 34%,#8E1F18 0%,#5C100C 48%,#2A0505 100%);
+  background:radial-gradient(ellipse at 50% 38%,#1B2554 0%,#0B1030 54%,#05070F 100%);
   color:#fff;margin-left:calc(50% - 50vw);margin-top:-34px;
 }
 #heroCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
-.hero3d-vignette{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 46%,rgba(20,3,3,.72) 100%);}
+.hero3d-vignette{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 46%,rgba(4,6,14,.74) 100%);}
 .hero3d-content{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:0 6vw 20vh;pointer-events:none;}
 .h3-eyebrow{font-family:var(--sans);font-weight:300;font-size:clamp(10px,.95vw,13px);letter-spacing:.55em;color:rgba(230,205,160,.75);margin-bottom:2.2vh;}
 .h3-title{font-family:var(--serif-cn);font-weight:600;font-size:clamp(38px,6.2vw,86px);letter-spacing:.22em;line-height:1.1;color:#F6EEE2;text-shadow:0 6px 28px rgba(20,2,2,.42);}
@@ -280,6 +280,11 @@ body.cursor-on,body.cursor-on a,body.cursor-on button,body.cursor-on [data-scrol
 .h3-scroll::after{content:'';width:1px;height:44px;background:linear-gradient(to bottom,rgba(255,255,255,.85),transparent);animation:h3cue 1.9s var(--ease) infinite;}
 @keyframes h3cue{0%{transform:scaleY(0);transform-origin:top;}55%{transform:scaleY(1);transform-origin:top;}56%{transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
 .hero3d-fallback{position:absolute;inset:0;z-index:2;display:none;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px;padding:0 8vw;}
+/* 村史小图：党徽退回内容，不做版面底纹 */
+.rs-emblem{display:flex;align-items:center;gap:2.6cqw;width:100%;box-sizing:border-box;margin:2.6cqw 0 0;padding:2cqw 2.4cqw;border:1px solid rgba(217,186,126,.22);border-left:2px solid rgba(217,186,126,.5);background:linear-gradient(90deg,rgba(217,186,126,.055),rgba(255,255,255,.012));}
+.rs-emblem img{width:11cqw;height:11cqw;object-fit:contain;opacity:.94;flex:0 0 auto;}
+.rs-emblem b{display:block;font-family:var(--serif-cn);font-size:1.55cqw;letter-spacing:.16em;color:#E9D8B4;margin-bottom:.6cqw;font-weight:400;}
+.rs-emblem p{font-size:1.2cqw;line-height:1.9;color:rgba(255,255,255,.64);font-weight:300;text-align:justify;}
 /* ============================================================
    v2 开场改造 · 制图式排版 + 探照灯 + 水墨晕染 + 墨孔揭示
    参考语言：Aceternity Spotlight / Aurora、React Bits SplitText /
@@ -382,15 +387,15 @@ body.cursor-on,body.cursor-on a,body.cursor-on button,body.cursor-on [data-scrol
 
 /* ---------- Hero 底座 ---------- */
 .hero3d{
-  background:radial-gradient(ellipse at 50% 36%,#7C1A12 0%,#4A0D09 44%,#160302 100%);
+  background:radial-gradient(ellipse at 50% 36%,#1B2554 0%,#0B1030 50%,#05070F 100%);
 }
 .h3-aurora{
   position:absolute;inset:-25%;z-index:1;pointer-events:none;opacity:.72;
   background:
-    radial-gradient(38% 30% at 24% 20%,rgba(192,56,46,.42),transparent 62%),
-    radial-gradient(34% 26% at 78% 24%,rgba(176,129,79,.22),transparent 64%),
-    radial-gradient(46% 38% at 60% 80%,rgba(84,14,10,.62),transparent 66%),
-    radial-gradient(30% 24% at 18% 74%,rgba(217,186,126,.10),transparent 70%);
+    radial-gradient(40% 32% at 26% 18%,rgba(56,84,146,.30),transparent 62%),
+    radial-gradient(34% 26% at 78% 22%,rgba(217,186,126,.10),transparent 64%),
+    radial-gradient(48% 40% at 58% 80%,rgba(8,14,38,.60),transparent 66%),
+    radial-gradient(28% 22% at 16% 74%,rgba(192,56,46,.07),transparent 70%);
   filter:blur(58px);
   animation:h3Aurora 46s ease-in-out infinite alternate;
   will-change:transform;
@@ -406,16 +411,16 @@ body.cursor-on,body.cursor-on a,body.cursor-on button,body.cursor-on [data-scrol
   transform:translateX(-50%) rotate(calc(var(--spot-rot,0deg)));
   transform-origin:50% 0;
   background:radial-gradient(ellipse 27% 62% at 50% 0%,
-    rgba(255,242,218,.34) 0%,
-    rgba(255,232,200,.16) 34%,
-    rgba(255,226,190,.05) 58%,
+    rgba(226,232,240,.16) 0%,
+    rgba(196,206,226,.07) 34%,
+    rgba(180,192,214,.02) 58%,
     transparent 74%);
   filter:blur(34px);
   mix-blend-mode:screen;
   opacity:0;
   transition:opacity 1.8s ease;
 }
-.hero3d.is-lit .h3-spotlight{opacity:1;}
+.hero3d.is-lit .h3-spotlight{opacity:.7;}
 /* 制图网格 */
 .h3-grid{
   position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.5;
@@ -1011,7 +1016,7 @@ body.vfx-dark-zone .ch-rail a.on span{color:#F39A8E;}
 .vfx-toast.on{opacity:1;transform:translate(-50%,0);}
 
 /* ---------- 章节页：极光 + 跑马灯 ---------- */
-.page--navy{isolation:isolate;}
+.page--navy{isolation:isolate;background-image:radial-gradient(120% 66% at 50% -14%,rgba(255,255,255,.10),rgba(255,255,255,0) 58%);}
 .page--navy::before{
   content:'';position:absolute;inset:-25%;z-index:-1;pointer-events:none;
   background:
@@ -1558,6 +1563,13 @@ body.vfx-ready .page.vfx-in .navy-head{opacity:1;transform:none;}
       <div class="rs-num"><i>86</i><span>份到访问卷</span></div>
       <div class="rs-num"><i>400+</i><span>张影像采样</span></div>
       <div class="rs-num"><i>06</i><span>个同类案例</span></div>
+    </div>
+    <div class="rs-emblem">
+      <img src="assets/emblem.png" alt="八路军胶东军区机关旧址陈列 · 党徽">
+      <div>
+        <b>村史 · 一枚党徽</b>
+        <p>八路军胶东军区机关旧址的陈列里，党徽是最常见的一件旧物。它属于这段村史，所以只出现在这里——封面交还给水墨、石头与那条地平线。</p>
+      </div>
     </div>
     <div class="rs-find">
       <div><s></s><span><b>标识碎片化。　</b>七处旧址的说明牌、导览图、门牌字体与材质各行其是，游客走完全村也拼不出一个完整印象——先立「一标、一色、一版式」的基础系统。</span></div>
@@ -56230,10 +56242,10 @@ return { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlen
   const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
   renderer.setPixelRatio(dpr);
   renderer.setSize(section.clientWidth, section.clientHeight, false);
-  renderer.setClearColor(0x260606, 1);
+  renderer.setClearColor(0x0B1030, 1);
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x260606, 0.012);
+  scene.fog = new THREE.FogExp2(0x0B1030, 0.012);
 
   const camera = new THREE.PerspectiveCamera(50, section.clientWidth / section.clientHeight, 0.1, 500);
   const camBase = { z: 42, y: 0 };
@@ -56283,7 +56295,7 @@ return { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlen
     emblemMat.map = tex;
     emblemMat.needsUpdate = true;
   };
-  emblemImg.src = EMBLEM_DATA;
+  emblemImg.src = 'assets/logo-reverse.png';
   function makeSoftSprite(){
     const c = document.createElement('canvas');
     c.width = c.height = 64;
@@ -56300,15 +56312,17 @@ return { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlen
 
   const center = new THREE.Group();
   const initNarrow = section.clientWidth / Math.max(1, section.clientHeight) < 1.05;
-  center.position.x = initNarrow ? 0 : 6.2;
+  center.position.x = initNarrow ? 0 : 7.2;
   center.position.y = initNarrow ? -3.4 : 0;
   center.scale.setScalar(initNarrow ? 0.66 : 1);
   let centerScale = initNarrow ? 0.66 : 1;
   scene.add(center);
 
   const emblem = new THREE.Sprite(emblemMat);
-  const EMBLEM_BASE = 11;
-  emblem.scale.set(EMBLEM_BASE, EMBLEM_BASE, 1);
+  const EMBLEM_W = 30;
+  const EMBLEM_RATIO = 2135 / 513;
+  emblem.scale.set(EMBLEM_W, EMBLEM_W / EMBLEM_RATIO, 1);
+  emblem.position.y = 1.2;
   center.add(emblem);
 
   function makeEmblemGlow(){
@@ -56316,35 +56330,23 @@ return { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlen
     c.width = c.height = 128;
     const g = c.getContext('2d');
     const grad = g.createRadialGradient(64,64,0,64,64,64);
-    grad.addColorStop(0,'rgba(224,184,120,.5)');
-    grad.addColorStop(0.45,'rgba(201,163,95,.2)');
-    grad.addColorStop(1,'rgba(201,163,95,0)');
+    grad.addColorStop(0,'rgba(238,231,216,.34)');
+    grad.addColorStop(0.42,'rgba(206,192,164,.13)');
+    grad.addColorStop(1,'rgba(186,172,144,0)');
     g.fillStyle = grad;
     g.fillRect(0,0,128,128);
     return new THREE.CanvasTexture(c);
   }
   const emblemGlow = new THREE.Sprite(new THREE.SpriteMaterial({
     map: makeEmblemGlow(), transparent:true, depthWrite:false,
-    blending: THREE.AdditiveBlending, opacity:.9
+    blending: THREE.AdditiveBlending, opacity:.16
   }));
-  emblemGlow.scale.set(22,22,1);
+  emblemGlow.scale.set(30,13,1);
+  emblemGlow.position.y = 1.2;
   center.add(emblemGlow);
 
-  const emblemRing = new THREE.Mesh(
-    new THREE.RingGeometry(7.4,7.62,128),
-    new THREE.MeshBasicMaterial({ color:0xD9BA7E, transparent:true, opacity:.55,
-      side:THREE.DoubleSide, depthWrite:false, blending:THREE.AdditiveBlending })
-  );
-  center.add(emblemRing);
-  const emblemRing2 = new THREE.Mesh(
-    new THREE.RingGeometry(8.3,8.46,128),
-    new THREE.MeshBasicMaterial({ color:0xC9A35F, transparent:true, opacity:.28,
-      side:THREE.DoubleSide, depthWrite:false, blending:THREE.AdditiveBlending })
-  );
-  center.add(emblemRing2);
-
   const dome = new THREE.Group();
-  const RING_NUM = isMobile ? 9 : 12;
+  const RING_NUM = 0;
   const RING_GAP = 6.6;
   for (let k=0;k<RING_NUM;k++){
     const r = 10 + k*RING_GAP;
@@ -56352,7 +56354,7 @@ return { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlen
       new THREE.RingGeometry(r, r+0.28, 128),
       new THREE.MeshBasicMaterial({
         color: 0xC9A35F, transparent:true,
-        opacity: Math.max(0.05, 0.32 - k*0.022),
+        opacity: Math.max(0.04, 0.18 - k*0.014),
         side: THREE.DoubleSide, depthWrite:false, blending: THREE.AdditiveBlending
       })
     );
@@ -56370,12 +56372,10 @@ return { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlen
   const domePos = new Float32Array(DOME_STARS*3);
   const domeCol = new Float32Array(DOME_STARS*3);
   for (let k=0;k<DOME_STARS;k++){
-    const r = 10 + rnd(k,41)*72;
-    const a = rnd(k,43)*Math.PI*2;
-    domePos[k*3] = Math.cos(a)*r;
-    domePos[k*3+1] = Math.sin(a)*r;
-    domePos[k*3+2] = -((r-10)/RING_GAP)*1.6;
-    const c = rnd(k,47)>0.82 ? gold : warmWhite;
+    domePos[k*3] = (rnd(k,41)-0.5)*92;
+    domePos[k*3+1] = (rnd(k,43)-0.5)*44;
+    domePos[k*3+2] = -16 - rnd(k,45)*44;
+    const c = rnd(k,47)>0.9 ? gold : warmWhite;
     domeCol[k*3]=c.r; domeCol[k*3+1]=c.g; domeCol[k*3+2]=c.b;
   }
   const domeStars = new THREE.Points(
@@ -56384,12 +56384,12 @@ return { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlen
       g.setAttribute('color', new THREE.BufferAttribute(domeCol,3)); return g; })(),
     new THREE.PointsMaterial({
       size: isMobile ? 0.9 : 0.78, map: softTex, vertexColors:true,
-      transparent:true, opacity:.85, depthWrite:false, blending: THREE.AdditiveBlending
+      transparent:true, opacity:.5, depthWrite:false, blending: THREE.AdditiveBlending
     })
   );
   center.add(domeStars);
 
-  const STAR_COUNT = isMobile ? 360 : 700;
+  const STAR_COUNT = isMobile ? 220 : 420;
   const positions = new Float32Array(STAR_COUNT*3);
   const colors = new Float32Array(STAR_COUNT*3);
   for (let k=0;k<STAR_COUNT;k++){
@@ -56401,7 +56401,7 @@ return { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlen
     positions[p3+1] = radius*Math.cos(phi)*0.8;
     positions[p3+2] = radius*Math.sin(phi)*Math.sin(theta);
     const roll = rnd(k,17);
-    const c = roll>0.72 ? gold : (roll>0.38 ? redA : redB);
+    const c = roll>0.94 ? redA : (roll>0.34 ? warmWhite : gold);
     colors[p3]=c.r; colors[p3+1]=c.g; colors[p3+2]=c.b;
   }
   const starField = new THREE.Points(
@@ -56410,7 +56410,7 @@ return { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlen
       g.setAttribute('color', new THREE.BufferAttribute(colors,3)); return g; })(),
     new THREE.PointsMaterial({
       size: isMobile?1.6:1.4, map:starTex, vertexColors:true, transparent:true,
-      opacity:.8, depthWrite:false, blending:THREE.AdditiveBlending, sizeAttenuation:true
+      opacity:.5, depthWrite:false, blending:THREE.AdditiveBlending, sizeAttenuation:true
     })
   );
   center.add(starField);
@@ -56478,7 +56478,7 @@ return { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlen
     const narrow = camera.aspect < 1.05;
     centerScale += ((narrow ? 0.66 : 1) - centerScale) * 0.07;
     center.scale.setScalar(centerScale);
-    center.position.x += ((narrow ? 0 : 6.2) - center.position.x) * 0.07;
+    center.position.x += ((narrow ? 0 : 7.2) - center.position.x) * 0.07;
     center.position.y += ((narrow ? -3.4 : 0) - center.position.y) * 0.07;
 
     starField.rotation.y = t * 0.009 + p * 0.32;
@@ -56487,8 +56487,8 @@ return { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlen
     domeStars.rotation.z = -t * 0.007;
     emblemMat.rotation = 0;
     const breathe = 1 + Math.sin(t * 0.9) * 0.015 + p * 0.16;
-    emblem.scale.set(EMBLEM_BASE * breathe, EMBLEM_BASE * breathe, 1);
-    emblemGlow.material.opacity = 0.65 + Math.sin(t * 0.8) * 0.08;
+    emblem.scale.set(EMBLEM_W * breathe, EMBLEM_W / EMBLEM_RATIO * breathe, 1);
+    emblemGlow.material.opacity = 0.16 + Math.sin(t * 0.8) * 0.03 + p * 0.1;
 
     renderer.render(scene, camera);
     requestAnimationFrame(render);
