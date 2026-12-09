@@ -271,7 +271,15 @@ body.cursor-on,body.cursor-on a,body.cursor-on button,body.cursor-on [data-scrol
   color:#fff;margin-left:calc(50% - 50vw);margin-top:-34px;
 }
 #heroCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
-.hero3d-vignette{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 46%,rgba(4,6,14,.74) 100%);}
+.hero3d-vignette{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse at center,transparent 46%,rgba(4,6,14,.74) 100%);}
+.h3-logo{
+  position:absolute;left:64%;top:47%;transform:translate(-50%,-50%);
+  width:min(41vw,600px);height:auto;z-index:2;pointer-events:none;
+  opacity:0;transition:opacity 1.8s ease .5s;
+  filter:drop-shadow(0 0 46px rgba(238,231,216,.10));
+}
+.hero3d.is-lit .h3-logo{opacity:1;}
+@media (max-width:1024px){.h3-logo{display:none;}}
 .hero3d-content{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:0 6vw 20vh;pointer-events:none;}
 .h3-eyebrow{font-family:var(--sans);font-weight:300;font-size:clamp(10px,.95vw,13px);letter-spacing:.55em;color:rgba(230,205,160,.75);margin-bottom:2.2vh;}
 .h3-title{font-family:var(--serif-cn);font-weight:600;font-size:clamp(38px,6.2vw,86px);letter-spacing:.22em;line-height:1.1;color:#F6EEE2;text-shadow:0 6px 28px rgba(20,2,2,.42);}
@@ -1277,6 +1285,7 @@ body.vfx-ready .page.vfx-in .navy-head{opacity:1;transform:none;}
   <div class="h3-spotlight" id="h3Spot" aria-hidden="true"></div>
   <div class="h3-grid" aria-hidden="true"></div>
   <div class="h3-frame" aria-hidden="true"><i></i><i></i><i></i><i></i><em></em></div>
+  <img class="h3-logo" src="assets/logo-reverse.png" alt="战场泊村水墨山水标志">
   <div class="hero3d-vignette"></div>
   <div class="hero3d-content" id="heroContent">
     <div class="h3-meta">
@@ -56323,6 +56332,7 @@ return { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlen
   const EMBLEM_RATIO = 2135 / 513;
   emblem.scale.set(EMBLEM_W, EMBLEM_W / EMBLEM_RATIO, 1);
   emblem.position.y = 1.2;
+  emblem.visible = false; /* 标志改由 CSS 层的 .h3-logo 承担，避免 WebGL 不可用时图标消失 */
   center.add(emblem);
 
   function makeEmblemGlow(){
