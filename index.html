@@ -309,7 +309,9 @@ body.cursor-on,body.cursor-on a,body.cursor-on button,body.cursor-on [data-scrol
   overflow:hidden;
   --load:0;
   --ink-r:0px;
+  animation:loaderGate .6s linear 4.8s forwards;
 }
+@keyframes loaderGate{to{opacity:0;visibility:hidden;pointer-events:none;}}
 .loader.is-out{
   -webkit-mask-image:radial-gradient(circle at 50% 50%,
     transparent calc(var(--ink-r) - 26px),
