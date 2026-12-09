@@ -56250,7 +56250,7 @@ return { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlen
 
   const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
   renderer.setPixelRatio(dpr);
-  renderer.setSize(section.clientWidth, section.clientHeight, false);
+  renderer.setSize(section.clientWidth || window.innerWidth, section.clientHeight || window.innerHeight, false);
   renderer.setClearColor(0x0B1030, 1);
 
   const scene = new THREE.Scene();
@@ -56461,7 +56461,7 @@ return { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlen
   }
 
   function resize(){
-    const w = section.clientWidth, h = section.clientHeight;
+    const w = section.clientWidth || window.innerWidth, h = section.clientHeight || window.innerHeight;
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h, false);
