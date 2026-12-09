@@ -275,8 +275,12 @@ body.cursor-on,body.cursor-on a,body.cursor-on button,body.cursor-on [data-scrol
 .h3-logo{
   position:absolute;left:64%;top:47%;transform:translate(-50%,-50%);
   width:min(41vw,600px);height:auto;z-index:2;pointer-events:none;
-  opacity:0;transition:opacity 1.8s ease .5s;
+  opacity:1;animation:h3LogoIn 1.7s cubic-bezier(.22,.7,.2,1) .5s both;
   filter:drop-shadow(0 0 46px rgba(238,231,216,.10));
+}
+@keyframes h3LogoIn{
+  from{opacity:0;transform:translate(-50%,-45%) scale(.985);}
+  to{opacity:1;transform:translate(-50%,-50%) scale(1);}
 }
 .hero3d.is-lit .h3-logo{opacity:1;}
 @media (max-width:1024px){.h3-logo{display:none;}}
